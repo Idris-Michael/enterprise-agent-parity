@@ -1,0 +1,34 @@
+table dim_model
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column usd_per_mtok_in
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: usd_per_mtok_in
+
+	column usd_per_mtok_out
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: usd_per_mtok_out
+
+	column gbp_per_usd_assumed
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: gbp_per_usd_assumed
+
+	partition dim_model = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_model.parquet"))
+				in
+				    Source

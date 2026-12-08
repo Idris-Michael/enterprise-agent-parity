@@ -1,0 +1,1 @@
+expression DataFolder = "C:\\path\\to\\enterprise-agent-parity\\bi\\data\\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

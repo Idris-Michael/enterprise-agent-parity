@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+bench/results/
+bi/data/
+bi/llm-usage.json
+*.db
+.deepeval/
+.env

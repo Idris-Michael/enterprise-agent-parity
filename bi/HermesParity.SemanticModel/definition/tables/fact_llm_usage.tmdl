@@ -1,0 +1,60 @@
+table fact_llm_usage
+
+	measure 'LLM calls' = SUM(fact_llm_usage[calls])
+
+	measure 'Prompt tokens' = SUM(fact_llm_usage[prompt])
+
+	measure 'Cache hit %' = DIVIDE(SUM(fact_llm_usage[cached]), [Prompt tokens])
+
+	column snapshot_date
+		dataType: string
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+
+	column calls
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: calls
+
+	column prompt
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: prompt
+
+	column cached
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: cached
+
+	column cache_write
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: cache_write
+
+	column completion
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: completion
+
+	column cache_hit_pct
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: cache_hit_pct
+
+	partition fact_llm_usage = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_llm_usage.parquet"))
+				in
+				    Source

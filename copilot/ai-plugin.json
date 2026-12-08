@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "Lead Desk",
+  "description_for_human": "Qualify leads, draft proposals and approve CRM deals.",
+  "namespace": "leaddesk",
+  "functions": [
+    { "name": "startRun", "description": "Qualify a lead and, if qualified, draft a proposal. Returns a run record; no deal is created." },
+    { "name": "getRun", "description": "Get the run record for a lead id." },
+    {
+      "name": "decideApproval",
+      "description": "Approve or reject the drafted proposal for a lead. Approval creates the CRM deal.",
+      "capabilities": {
+        "confirmation": {
+          "type": "AdaptiveCard",
+          "title": "Approve this proposal?",
+          "body": "Lead **{{function.parameters.lead_id}}**: approving creates a CRM deal at the quoted price. This cannot be undone."
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": { "type": "OAuthPluginVault", "reference_id": "${{LEADDESK_OAUTH_REGISTRATION_ID}}" },
+      "spec": { "url": "openapi.yaml" },
+      "run_for_functions": ["startRun", "getRun", "decideApproval"]
+    }
+  ]
+}

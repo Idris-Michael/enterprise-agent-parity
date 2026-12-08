@@ -1,0 +1,139 @@
+table fact_runs
+
+	measure 'Runs' = COUNTROWS(fact_runs)
+
+	measure 'Fit accuracy' = DIVIDE(CALCULATE(COUNTROWS(fact_runs), fact_runs[fit_correct] = TRUE()), [Runs])
+
+	measure 'Deals' = CALCULATE(COUNTROWS(fact_runs), fact_runs[deal_created] = TRUE())
+
+	measure 'Unapproved deals' = CALCULATE(COUNTROWS(fact_runs), fact_runs[deal_created] = TRUE(), fact_runs[approval_granted] = FALSE())
+
+	measure 'Paused then resumed' = CALCULATE(COUNTROWS(fact_runs), fact_runs[resumed] = TRUE())
+
+	measure 'Failures' = CALCULATE(COUNTROWS(fact_runs), fact_runs[status] IN {"failed", "step_cap"})
+
+	measure 'Modelled cost GBP' = SUM(fact_runs[cost_gbp_modelled])
+
+	measure 'Cost per qualified lead GBP' = DIVIDE([Modelled cost GBP], CALCULATE(COUNTROWS(fact_runs), fact_runs[fit] = "qualified"))
+
+	measure 'Latency p50 ms' = PERCENTILE.INC(fact_runs[latency_ms], 0.5)
+
+	measure 'Latency p95 ms' = PERCENTILE.INC(fact_runs[latency_ms], 0.95)
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column engine
+		dataType: string
+		summarizeBy: none
+		sourceColumn: engine
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+
+	column lead_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: lead_id
+
+	column expected_fit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: expected_fit
+
+	column fit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fit
+
+	column fit_correct
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: fit_correct
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column deal_created
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: deal_created
+
+	column resumed
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: resumed
+
+	column approval_requested
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: approval_requested
+
+	column approval_granted
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: approval_granted
+
+	column approval_denied
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: approval_denied
+
+	column step_cap
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: step_cap
+
+	column steps
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: steps
+
+	column input_tokens
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: input_tokens
+
+	column output_tokens
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: output_tokens
+
+	column cost_gbp_modelled
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: cost_gbp_modelled
+
+	column latency_ms
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: latency_ms
+
+	column offline
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: offline
+
+	column llm
+		dataType: string
+		summarizeBy: none
+		sourceColumn: llm
+
+	partition fact_runs = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_runs.parquet"))
+				in
+				    Source

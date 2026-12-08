@@ -1,0 +1,39 @@
+table dim_engine
+
+	column engine
+		dataType: string
+		summarizeBy: none
+		sourceColumn: engine
+
+	column vendor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column hitl
+		dataType: string
+		summarizeBy: none
+		sourceColumn: hitl
+
+	column identity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: identity
+
+	column offline_stand_in
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: offline_stand_in
+
+	partition dim_engine = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_engine.parquet"))
+				in
+				    Source

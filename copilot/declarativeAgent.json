@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.4/schema.json",
+  "version": "v1.4",
+  "name": "Lead Desk",
+  "description": "Qualifies inbound leads, drafts proposals and asks a named approver before any CRM deal is created.",
+  "instructions": "$[file('instruction.txt')]",
+  "conversation_starters": [
+    { "title": "Qualify a lead", "text": "Qualify the lead from Shop Ltd and draft a proposal" },
+    { "title": "Pending approvals", "text": "Which proposals are waiting for my approval?" },
+    { "title": "Run status", "text": "What happened to lead L04?" }
+  ],
+  "actions": [
+    { "id": "leadDeskApi", "file": "ai-plugin.json" }
+  ]
+}

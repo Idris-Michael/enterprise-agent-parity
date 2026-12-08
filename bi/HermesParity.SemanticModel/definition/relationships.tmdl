@@ -1,0 +1,11 @@
+relationship fact_runs_engine_dim_engine
+	fromColumn: fact_runs.engine
+	toColumn: dim_engine.engine
+
+relationship fact_runs_model_dim_model
+	fromColumn: fact_runs.model
+	toColumn: dim_model.model
+
+relationship fact_runs_date_key_dim_date
+	fromColumn: fact_runs.date_key
+	toColumn: dim_date.date_key

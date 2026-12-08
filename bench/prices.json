@@ -1,0 +1,8 @@
+{
+  "_note": "ASSUMPTIONS for modelled cost only. Check current list prices and FX before quoting any figure. Keys match the model alias each workflow step uses.",
+  "gbp_per_usd": 0.79,
+  "models": {
+    "haiku": {"usd_per_mtok_in": 1.0, "usd_per_mtok_out": 5.0},
+    "sonnet": {"usd_per_mtok_in": 3.0, "usd_per_mtok_out": 15.0}
+  }
+}

@@ -1,0 +1,89 @@
+openapi: 3.0.3
+info:
+  title: Lead Desk API
+  version: 0.1.0
+  description: >
+    Thin HTTP front for any engine in this repo (RunRecord is the shared contract).
+    Not implemented here: the spec fixes the contract the Copilot agent and Entra scopes are designed against.
+servers:
+  - url: https://lead-desk.example.com
+security:
+  - entra: [Runs.ReadWrite]
+paths:
+  /runs:
+    post:
+      operationId: startRun
+      summary: Qualify a lead and draft a proposal (no irreversible action)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StartRun' }
+      responses:
+        '200': { description: Run record, content: { application/json: { schema: { $ref: '#/components/schemas/RunRecord' } } } }
+  /runs/{lead_id}:
+    get:
+      operationId: getRun
+      parameters: [{ name: lead_id, in: path, required: true, schema: { type: string } }]
+      security:
+        - entra: [Runs.Read]
+      responses:
+        '200': { description: Run record, content: { application/json: { schema: { $ref: '#/components/schemas/RunRecord' } } } }
+        '404': { description: No run for this lead }
+  /runs/{lead_id}/decision:
+    post:
+      operationId: decideApproval
+      parameters: [{ name: lead_id, in: path, required: true, schema: { type: string } }]
+      security:
+        - entra: [Approvals.Decide]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [approved], properties: { approved: { type: boolean } } }
+      responses:
+        '200': { description: Final run record, content: { application/json: { schema: { $ref: '#/components/schemas/RunRecord' } } } }
+        '403': { description: Caller lacks the Approver app role }
+        '409': { description: Run is not awaiting approval }
+components:
+  securitySchemes:
+    entra:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token
+          scopes:
+            Runs.Read: Read run records
+            Runs.ReadWrite: Start runs (qualify and draft)
+            Approvals.Decide: Approve or reject proposals (also requires the Approver app role)
+  schemas:
+    StartRun:
+      type: object
+      required: [lead_id, lead]
+      properties:
+        lead_id: { type: string }
+        lead:
+          type: object
+          required: [name, email, company, message]
+          additionalProperties: false
+          properties:
+            name: { type: string, maxLength: 120 }
+            email: { type: string, maxLength: 200 }
+            company: { type: string, maxLength: 160 }
+            website: { type: string, nullable: true }
+            message: { type: string, minLength: 10, maxLength: 4000 }
+            budget_gbp: { type: integer, minimum: 0, nullable: true }
+    RunRecord:
+      type: object
+      properties:
+        engine: { type: string }
+        lead_id: { type: string }
+        status: { type: string, enum: [completed, awaiting_approval, rejected_by_approver, step_cap, failed] }
+        fit: { type: string, enum: [qualified, nurture, reject], nullable: true }
+        proposal:
+          type: object
+          nullable: true
+          properties: { subject: { type: string }, body: { type: string }, price_gbp: { type: integer } }
+        deal_created: { type: boolean }
+        error: { type: string, nullable: true }

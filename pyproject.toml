@@ -1,0 +1,36 @@
+[project]
+name = "enterprise-agent-parity"
+version = "0.1.0"
+description = "One lead-to-proposal workflow on LangGraph, CrewAI, Bedrock AgentCore and Azure AI Foundry, scored by the same evals"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "crewai>=1.0",
+    "langchain-mcp-adapters>=0.1",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=18",
+    "pydantic>=2.10",
+]
+
+[project.optional-dependencies]
+bedrock = [
+    "boto3>=1.35",
+]
+foundry = [
+    "azure-ai-projects>=1.0",
+    "azure-identity>=1.19",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.24,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "deepeval>=3.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
