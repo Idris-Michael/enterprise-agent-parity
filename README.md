@@ -1,5 +1,9 @@
 # enterprise-agent-parity
 
+![Ecosystem: Enterprise (Bedrock / Azure / Copilot)](https://img.shields.io/badge/ecosystem-Enterprise%20%28Bedrock%20%2F%20Azure%20%2F%20Copilot%29-232F3E)
+
+> **Sandbox mode:** Yes. LangGraph and CrewAI run locally; Bedrock AgentCore and Azure Foundry run on labelled offline stand-ins.
+
 One lead-to-proposal workflow runs on four agent platforms: **LangGraph, CrewAI, Amazon Bedrock AgentCore and Azure AI Foundry**, with a **Microsoft 365 Copilot** declarative agent as a front end. All four are scored by the same tests and metrics, and the results go to **Power BI**.
 
 The workflow, model, tools and approval rules are written once (`workflow.py`, `ports.py`). Each engine owns only how the run is sequenced, persisted and paused for a human. A difference between engines is therefore an orchestration difference, not a prompt difference ([ADR 0001](docs/adr/0001-one-workflow-four-orchestrators.md)).
