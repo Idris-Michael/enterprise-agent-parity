@@ -59,7 +59,7 @@ uv run python bi/build_pbip.py
 
 ## Power BI
 
-`bi/export.py` writes a star schema (`fact_runs`, `dim_engine`, `dim_model`, `dim_date`, optional `fact_llm_usage`) as Parquet and CSV. `bi/build_pbip.py` generates `bi/HermesParity.pbip`:
+`bi/export.py` writes a star schema (`fact_runs`, `dim_engine`, `dim_model`, `dim_date`, optional `fact_llm_usage`) as Parquet and CSV. `bi/build_pbip.py` generates `bi/AgentParity.pbip`:
 - a TMDL semantic model with 13 measures (fit accuracy, unapproved deals, modelled cost per qualified lead, latency p50/p95, cache hit %);
 - three relationships;
 - a `DataFolder` parameter to point at `bi/data`.

@@ -1,4 +1,4 @@
-"""Writes the HermesParity Power BI Project (PBIP, TMDL semantic model) from bi/data/*.parquet schemas.
+"""Writes the AgentParity Power BI Project (PBIP, TMDL semantic model) from bi/data/*.parquet schemas.
 
 The model is generated, not hand-edited, so columns always match the export. Measures are below.
 Run after bi/export.py:  uv run python bi/build_pbip.py
@@ -13,8 +13,8 @@ import pandas as pd
 
 BI = Path(__file__).resolve().parent
 DATA = BI / "data"
-SM = BI / "HermesParity.SemanticModel"
-REPORT = BI / "HermesParity.Report"
+SM = BI / "AgentParity.SemanticModel"
+REPORT = BI / "AgentParity.Report"
 PLACEHOLDER = "C:\\\\path\\\\to\\\\enterprise-agent-parity\\\\bi\\\\data\\\\"  # set in Power BI: Transform data > Parameters
 
 MEASURES = {
@@ -75,11 +75,11 @@ def main() -> None:
         (SM / "definition" / "tables" / f"{name}.tmdl").write_text(table_tmdl(name, df), encoding="utf-8")
 
     REPORT.mkdir(exist_ok=True)
-    (REPORT / "definition.pbir").write_text(json.dumps({"version": "4.0", "datasetReference": {"byPath": {"path": "../HermesParity.SemanticModel"}}}, indent=2), encoding="utf-8")
+    (REPORT / "definition.pbir").write_text(json.dumps({"version": "4.0", "datasetReference": {"byPath": {"path": "../AgentParity.SemanticModel"}}}, indent=2), encoding="utf-8")
     pages = ["Engine comparison", "Cost per qualified lead", "Approval and safety", "Hub FinOps"]
     sections = [{"name": f"ReportSection{i}", "displayName": p, "displayOption": 1, "width": 1280.0, "height": 720.0, "config": "{}", "filters": "[]", "visualContainers": []} for i, p in enumerate(pages)]
     (REPORT / "report.json").write_text(json.dumps({"config": json.dumps({"version": "5.43", "themeCollection": {}}), "layoutOptimization": 0, "resourcePackages": [], "sections": sections}, indent=2), encoding="utf-8")
-    (BI / "HermesParity.pbip").write_text(json.dumps({"version": "1.0", "artifacts": [{"report": {"path": "HermesParity.Report"}}], "settings": {"enableAutoRecovery": True}}, indent=2), encoding="utf-8")
+    (BI / "AgentParity.pbip").write_text(json.dumps({"version": "1.0", "artifacts": [{"report": {"path": "AgentParity.Report"}}], "settings": {"enableAutoRecovery": True}}, indent=2), encoding="utf-8")
     print(f"wrote {len(tables)} tables, {sum(len(m) for m in MEASURES.values())} measures, {len(RELATIONSHIPS)} relationships")
 
 

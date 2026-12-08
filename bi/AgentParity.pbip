@@ -3,7 +3,7 @@
   "artifacts": [
     {
       "report": {
-        "path": "HermesParity.Report"
+        "path": "AgentParity.Report"
       }
     }
   ],

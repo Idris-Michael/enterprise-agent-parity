@@ -1,5 +1,5 @@
 """Star schema for Power BI: fact_runs + dim_engine + dim_model + dim_date, and an optional
-fact_llm_usage table from the Hermes hub's /api/llm-usage (FinOps across the whole stack).
+fact_llm_usage table from an LLM gateway's /api/llm-usage snapshot (FinOps across the stack).
 
 Parquet is the model's source; CSV copies are written for quick inspection and diffs.
 """
